@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>21 Days - Build Your Empire</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#111;font-family:'DM Sans',sans-serif;display:flex;justify-content:center;min-height:100vh}
+:root{
+  --red:#c0392b;--red-b:#e74c3c;--red-d:#922b21;
+  --gold:#d4ac0d;--gold-l:#f4d03f;
+  --bg:#0d0d0d;--bg2:#161616;--bg3:#1e1e1e;--bg4:#262626;
+  --text:#f0ece4;--text2:#9a948a;--text3:#5a5550;
+  --bd:rgba(255,255,255,0.07);
+}
+.phone{width:100%;max-width:390px;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;background:var(--bg2);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20}
+.logo{font-family:'Bebas Neue';font-size:26px;letter-spacing:3px; color:var(--text)}
+.logo span{color:var(--red-b)}
+.ava{width:38px;height:38px;border-radius:50%;background:var(--bg4);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--gold-l);cursor:pointer}
+.streak-row{background:var(--bg2);padding:10px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd)}
+.s-badge{background:var(--red);color:#fff;font-family:'Bebas Neue';font-size:18px;letter-spacing:1px;padding:4px 14px;border-radius:4px;display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;transition:transform .15s}
+.s-badge:active{transform:scale(.96)}
+.lv-wrap{flex:1}
+.lv-info{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:4px}
+.lv-bar{height:4px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.lv-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:2px;transition:width .6s ease}
+.s-label{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.scr{display:none;flex-direction:column;flex:1}
+.scr.on{display:flex}
+.content{flex:1;padding-bottom:80px;overflow-y:auto}
+
+/* SETUP SCREEN */
+#scr-setup .content { padding: 20px; }
+.setup-header { text-align: center; margin-bottom: 24px; }
+.setup-title { font-family: 'Bebas Neue'; font-size: 32px; color: var(--gold-l); letter-spacing: 2px; }
+.setup-desc { font-size: 13px; color: var(--text2); line-height: 1.5; margin-top: 8px; }
+.setup-task-box { background: var(--bg2); border: 1px solid var(--bd); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.setup-task-num { font-family: 'Bebas Neue'; color: var(--red-b); font-size: 18px; margin-bottom: 10px; letter-spacing: 1px; }
+.setup-input-group { margin-bottom: 12px; display: flex; gap: 10px;}
+.setup-input-group.col { flex-direction: column; }
+.setup-input { background: var(--bg); border: 1px solid var(--bd); color: var(--text); padding: 12px; border-radius: 6px; font-family: 'DM Sans'; font-size: 14px; width: 100%; outline: none; }
+.setup-input:focus { border-color: var(--red); }
+.setup-icon-input { width: 60px; text-align: center; font-size: 20px; }
+.setup-btn { width: 100%; background: var(--red); color: #fff; font-family: 'Bebas Neue'; font-size: 20px; letter-spacing: 2px; border: none; padding: 16px; border-radius: 8px; cursor: pointer; margin-top: 10px; transition: transform 0.15s; }
+.setup-btn:active { transform: scale(0.97); }
+
+/* COACH */
+.coach-wrap{position:relative;background:var(--bg);overflow:hidden;height:260px;display:flex;align-items:flex-start}
+.caesar-img{position:absolute;bottom:0;right:-18px;width:230px;height:260px;object-fit:cover;object-position:center top;mix-blend-mode:screen;pointer-events:none;z-index:1}
+.bubble-area{padding:20px 16px 16px;flex:1;z-index:2;position:relative;display:flex;flex-direction:column;justify-content:flex-start;max-width:210px}
+.speech-bubble{background:var(--red);border-radius:4px 14px 14px 14px;padding:14px 16px;position:relative;cursor:pointer;transition:transform .15s;box-shadow:0 4px 20px rgba(192,57,43,.35)}
+.speech-bubble:active{transform:scale(.97)}
+.speech-bubble::after{content:'';position:absolute;right:-12px;top:16px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid var(--red)}
+.bubble-text{font-size:14px;color:#fff;line-height:1.55;font-weight:500}
+.bubble-tap{font-size:10px;color:rgba(255,255,255,.55);margin-top:8px;letter-spacing:.5px;text-transform:uppercase}
+.coach-name{font-family:'Bebas Neue';font-size:11px;letter-spacing:2px;color:var(--text3);margin-top:10px;padding-left:2px}
+.sec-title{font-family:'Bebas Neue';font-size:12px;letter-spacing:3px;color:var(--text3);padding:16px 20px 8px;text-transform:uppercase}
+
+/* TASKS */
+.task-row-label{margin:0 16px 6px;display:flex;align-items:center;gap:8px}
+.t-num-dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex-shrink:0;transition:background .3s}
+.t-num-dot.done{background:var(--text3)}
+.t-num-text{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:2px}
+.task-wrap{margin:0 16px 14px}
+.task-card{border-radius:10px;overflow:hidden;position:relative;cursor:pointer;border:1px solid var(--bd);transition:transform .15s,border-color .2s;min-height:82px;display:flex;align-items:center}
+.task-card:active{transform:scale(.98)}
+.task-card.cmp{border-color:rgba(192,57,43,.45)}
+.task-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:70px;opacity:.07}
+.task-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,13,13,.93) 0%,rgba(40,10,10,.72) 100%)}
+.task-card.cmp .task-overlay{background:linear-gradient(135deg,rgba(13,13,13,.72),rgba(80,20,20,.58))}
+.task-inner{position:relative;z-index:1;padding:16px;display:flex;align-items:center;gap:14px;width:100%}
+.task-name{font-family:'Bebas Neue';font-size:28px;letter-spacing:2px;color:var(--text);line-height:1}
+.task-sub{font-size:11px;color:var(--text2);margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+.task-icon-big{font-size:32px;flex-shrink:0}
+.task-chk{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:auto;transition:all .2s}
+.task-chk.done{background:var(--red);border-color:var(--red)}
+.task-dots{display:flex;gap:3px;padding:0 16px 10px}
+.tdot{flex:1;height:3px;border-radius:2px;background:var(--bg4)}
+.tdot.f{background:var(--red)}
+.tdot.cur{background:var(--red-b)}
+
+/* CONGRATS & OTHER MODULES */
+.congrats-wrap{display:none;margin:10px 16px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#1a0a0a,#2d0f0f);border:1px solid rgba(192,57,43,.4);animation:fadeIn .5s ease}
+.congrats-wrap.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.congrats-inner{padding:20px 18px;text-align:center}
+.congrats-icon{font-size:40px;margin-bottom:10px}
+.congrats-title{font-family:'Bebas Neue';font-size:28px;letter-spacing:3px;color:var(--gold-l);margin-bottom:6px}
+.congrats-sub{font-size:13px;color:var(--text2);line-height:1.6}
+.congrats-streak{font-family:'Bebas Neue';font-size:20px;color:var(--red-b);margin-top:10px;letter-spacing:1px}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:0 16px 4px}
+.dc{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.dc.full{background:var(--red);color:#fff}
+.dc.partial{background:rgba(192,57,43,.3);color:var(--text2)}
+.dc.empty{background:var(--bg4);color:var(--text3)}
+.dc.future{background:var(--bg3);color:var(--text3)}
+.dc.today{background:rgba(192,57,43,.2);color:var(--red-b);border:1px solid var(--red-b)}
+
+/* PROGRESS */
+.prog-hero{display:flex;flex-direction:column;align-items:center;padding:24px 0 16px}
+.prog-big-num{font-family:'Bebas Neue';font-size:88px;color:var(--text);line-height:1}
+.prog-sub{font-size:12px;color:var(--text2);letter-spacing:2px;text-transform:uppercase}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-bottom:14px}
+.sbox{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.sbox-l{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.sbox-v{font-family:'Bebas Neue';font-size:32px;color:var(--text);margin-top:4px}
+.sbox-u{font-size:11px;color:var(--text2)}
+.habit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-bottom:14px}
+.hbox{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.hbox-icon{font-size:22px;margin-bottom:6px}
+.hbox-name{font-size:11px;color:var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.hbox-pct{font-family:'Bebas Neue';font-size:28px;color:var(--text)}
+.lv-meter{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:16px;margin:0 16px 14px}
+.lv-meter-title{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.lv-bars{display:flex;gap:5px;align-items:flex-end;height:40px}
+.lbar{flex:1;border-radius:2px;background:var(--bg4);min-height:6px}
+.lbar.done{background:var(--red)}
+.lbar.cur{background:var(--red-b)}
+
+/* NAV */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;background:var(--bg2);border-top:1px solid var(--bd);display:flex;height:68px;z-index:30}
+.nbtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:none;background:transparent;color:var(--text2);font-size:10px;font-family:'DM Sans';text-transform:uppercase;letter-spacing:.5px;transition:color .2s}
+.nbtn.on{color:var(--red-b)}
+.ni{font-size:18px}
+.center-nav{flex:0 0 72px;display:flex;align-items:center;justify-content:center}
+.center-nav-btn{width:52px;height:52px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;border:none;box-shadow:0 4px 18px rgba(192,57,43,.45);transition:transform .15s}
+.center-nav-btn:active{transform:scale(.93)}
+
+/* OVERLAYS & NOTICES */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;align-items:center;justify-content:center;padding:24px}
+.overlay.show{display:flex}
+.ocard{background:var(--bg2);border:1px solid rgba(192,57,43,.35);border-radius:16px;padding:28px 24px;width:100%;max-width:320px;text-align:center;animation:popIn .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.ocard-fire{font-size:52px;margin-bottom:4px}
+.ocard-title{font-family:'Bebas Neue';font-size:36px;letter-spacing:3px;color:var(--text);margin-bottom:4px}
+.ocard-streak{font-family:'Bebas Neue';font-size:64px;color:var(--red-b);line-height:1}
+.ocard-unit{font-size:14px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.ocard-msg{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:20px;font-style:italic}
+.ocard-day{font-family:'Bebas Neue';font-size:18px;color:var(--gold-l);letter-spacing:1px;margin-bottom:20px}
+.ocard-close{background:var(--red);color:#fff;border:none;font-family:'Bebas Neue';font-size:16px;letter-spacing:2px;padding:13px 40px;border-radius:8px;cursor:pointer;width:100%}
+.ocard-close:active{transform:scale(.97)}
+.reset-notice{margin:10px 16px 0;background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);border-radius:10px;padding:13px 16px;display:none}
+.reset-notice.show{display:block}
+.reset-title{font-family:'Bebas Neue';font-size:17px;color:var(--red-b);letter-spacing:1px}
+.reset-desc{font-size:12px;color:var(--text2);margin-top:3px;line-height:1.5}
+.date-chip{margin:10px 16px 0;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;text-align:right}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="hdr" id="mainHeader">
+    <div class="logo"><span>21</span> DAYS</div>
+    <div class="ava" id="avaBtn">A</div>
+  </div>
+
+  <div class="streak-row" id="mainStreakRow">
+    <div class="s-badge" onclick="openStreakPopup()" title="Tap to see streak details">🔥 <span id="sNum">0</span></div>
+    <div class="lv-wrap">
+      <div class="lv-info">
+        <span style="font-family:'Bebas Neue';font-size:13px;letter-spacing:1px;color:var(--gold-l)" id="lvLabel">LVL 1</span>
+        <span id="lvNext" style="font-size:11px;color:var(--text2)">→ LVL 2</span>
+      </div>
+      <div class="lv-bar"><div class="lv-fill" id="lvFill" style="width:0%"></div></div>
+    </div>
+    <div class="s-label">Day <span id="dNum">1</span>/21</div>
+  </div>
+
+  <div class="scr" id="scr-setup">
+    <div class="content">
+      <div class="setup-header">
+        <div class="setup-title">DEFINE YOUR CAMPAIGN</div>
+        <div class="setup-desc">You are bound to these 5 tasks for the next 21 days. Choose your battles wisely.</div>
+      </div>
+
+      <div class="setup-task-box">
+        <div class="setup-task-num">TASK 1</div>
+        <div class="setup-input-group">
+          <input type="text" id="t1-icon" class="setup-input setup-icon-input" placeholder="🏋️" value="🏋️" maxlength="2">
+          <input type="text" id="t1-name" class="setup-input" placeholder="e.g. DEADLIFT / SHOULDERS" maxlength="20">
+        </div>
+        <div class="setup-input-group col">
+          <input type="text" id="t1-sub" class="setup-input" placeholder="Subtitle (e.g. 45 min strength training)" maxlength="40">
+        </div>
+      </div>
+
+      <div class="setup-task-box">
+        <div class="setup-task-num">TASK 2</div>
+        <div class="setup-input-group">
+          <input type="text" id="t2-icon" class="setup-input setup-icon-input" placeholder="🥗" value="🥗" maxlength="2">
+          <input type="text" id="t2-name" class="setup-input" placeholder="e.g. DIET TRACKING" maxlength="20">
+        </div>
+        <div class="setup-input-group col">
+          <input type="text" id="t2-sub" class="setup-input" placeholder="Subtitle (e.g. Stay under 1600 calories)" maxlength="40">
+        </div>
+      </div>
+
+      <div class="setup-task-box">
+        <div class="setup-task-num">TASK 3</div>
+        <div class="setup-input-group">
+          <input type="text" id="t3-icon" class="setup-input setup-icon-input" placeholder="📚" value="📚" maxlength="2">
+          <input type="text" id="t3-name" class="setup-input" placeholder="e.g. UPSC REVISION" maxlength="20">
+        </div>
+        <div class="setup-input-group col">
+          <input type="text" id="t3-sub" class="setup-input" placeholder="Subtitle (e.g. 1 hour Polity or Geo)" maxlength="40">
+        </div>
+      </div>
+
+      <div class="setup-task-box">
+        <div class="setup-task-num">TASK 4</div>
+        <div class="setup-input-group">
+          <input type="text" id="t4-icon" class="setup-input setup-icon-input" placeholder="💧" value="💧" maxlength="2">
+          <input type="text" id="t4-name" class="setup-input" placeholder="e.g. HYDRATE" maxlength="20">
+        </div>
+        <div class="setup-input-group col">
+          <input type="text" id="t4-sub" class="setup-input" placeholder="Subtitle (e.g. 3 Liters of water)" maxlength="40">
+        </div>
+      </div>
+
+      <div class="setup-task-box">
+        <div class="setup-task-num">TASK 5</div>
+        <div class="setup-input-group">
+          <input type="text" id="t5-icon" class="setup-input setup-icon-input" placeholder="💤" value="💤" maxlength="2">
+          <input type="text" id="t5-name" class="setup-input" placeholder="e.g. SLEEP" maxlength="20">
+        </div>
+        <div class="setup-input-group col">
+          <input type="text" id="t5-sub" class="setup-input" placeholder="Subtitle (e.g. 7 hours minimum)" maxlength="40">
+        </div>
+      </div>
+
+      <button class="setup-btn" onclick="saveNewTasks()">LOCK IN FOR 21 DAYS</button>
+    </div>
+  </div>
+
+  <div class="scr" id="scr-home">
+    <div class="content">
+
+      <div class="coach-wrap">
+        <div class="bubble-area">
+          <div class="speech-bubble" onclick="nextCoachMsg()">
+            <div class="bubble-text" id="coachMsg">Rise and build your empire, soldier. Every great journey begins with day one.</div>
+            <div class="bubble-tap">Tap for wisdom ↺</div>
+          </div>
+          <div class="coach-name">— JULIUS CAESAR</div>
+        </div>
+        <img class="caesar-img" src="./wad.jpg" alt="Julius Caesar"/>
+      </div>
+
+      <div class="date-chip" id="dateChip"></div>
+
+      <div class="reset-notice" id="resetNotice">
+        <div class="reset-title">⚠ STREAK RESET</div>
+        <div class="reset-desc">You missed yesterday. Your streak has been reset to Day 1. The road to greatness is built by getting back up.</div>
+      </div>
+
+      <div class="congrats-wrap" id="congratsWrap">
+        <div class="congrats-inner">
+          <div class="congrats-icon">🏆</div>
+          <div class="congrats-title">MISSION COMPLETE!</div>
+          <div class="congrats-sub">You have completed all of today's tasks. Caesar is proud. Your empire grows stronger.</div>
+          <div class="congrats-streak" id="congratsStreak">🔥 Day 1 Streak</div>
+        </div>
+      </div>
+
+      <div class="sec-title">Today's Tasks</div>
+      
+      <div id="dynamicTaskList"></div>
+
+      <div class="sec-title">21-Day Calendar</div>
+      <div class="day-grid" id="dayGrid"></div>
+      <div style="height:10px"></div>
+    </div>
+  </div>
+
+  <div class="scr" id="scr-prog">
+    <div class="content">
+      <div class="sec-title">Your Progress</div>
+      <div class="prog-hero">
+        <div class="prog-big-num" id="pn">0</div>
+        <div class="prog-sub">Days Completed</div>
+      </div>
+      <div class="stat-grid">
+        <div class="sbox"><div class="sbox-l">Current Streak</div><div class="sbox-v" id="pp-s">0</div><div class="sbox-u">days</div></div>
+        <div class="sbox"><div class="sbox-l">Best Streak</div><div class="sbox-v" id="pp-b">0</div><div class="sbox-u">days</div></div>
+        <div class="sbox"><div class="sbox-l">Tasks Done</div><div class="sbox-v" id="pp-t">0</div><div class="sbox-u">total</div></div>
+        <div class="sbox"><div class="sbox-l">Completion</div><div class="sbox-v" id="pp-r">0</div><div class="sbox-u">percent</div></div>
+      </div>
+      <div class="habit-grid" id="dynamicHabitGrid">
+        </div>
+      <div class="lv-meter">
+        <div class="lv-meter-title">Level Progress (1–10)</div>
+        <div class="lv-bars" id="lvBars"></div>
+        <div class="lv-nums"><span>1</span><span>5</span><span>10</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scr" id="scr-prof">
+    <div class="content">
+      <div class="sec-title">Profile</div>
+      <div style="padding:0 16px">
+        <div style="display:flex;flex-direction:column;align-items:center;padding:20px 0">
+          <div style="width:72px;height:72px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;border:3px solid var(--red-b)">A</div>
+          <div style="font-family:'Bebas Neue';font-size:24px;letter-spacing:2px;margin-top:12px">ALEX</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:2px">Building the empire, one day at a time</div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <div style="font-family:'Bebas Neue';font-size:13px;background:var(--red);color:#fff;padding:4px 14px;border-radius:4px;letter-spacing:1px" id="prof-lv">LVL 1</div>
+            <div style="font-family:'Bebas Neue';font-size:13px;background:var(--bg3);color:var(--gold-l);padding:4px 14px;border-radius:4px;letter-spacing:1px" id="prof-streak">🔥 0 STREAK</div>
+          </div>
+        </div>
+        <div style="background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:14px">
+          <div style="padding:14px 16px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between"><span style="font-size:14px">Best Streak</span><span style="font-family:'Bebas Neue';font-size:18px;color:var(--gold-l)" id="prof-best">0 days</span></div>
+          <div style="padding:14px 16px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between"><span style="font-size:14px">21-Day Runs</span><span style="font-family:'Bebas Neue';font-size:18px;color:var(--text)" id="prof-runs">0</span></div>
+          <div style="padding:14px 16px;display:flex;justify-content:space-between"><span style="font-size:14px">Tasks Completed</span><span style="font-family:'Bebas Neue';font-size:18px;color:var(--text)" id="prof-tasks">0</span></div>
+        </div>
+        <div style="background:linear-gradient(135deg,#1a1208,#261c09);border:1px solid rgba(212,172,13,.25);border-radius:10px;padding:16px;margin-bottom:14px">
+          <div style="font-family:'Bebas Neue';font-size:13px;letter-spacing:2px;color:var(--gold-l);margin-bottom:8px">CAESAR'S VERDICT</div>
+          <div style="font-size:13px;color:var(--text2);font-style:italic;line-height:1.6" id="caesarVerdict">"Every great journey begins with a single step. Take yours today."</div>
+        </div>
+        <button onclick="confirmReset()" style="width:100%;background:var(--bg2);border:1px solid rgba(192,57,43,.4);color:var(--red-b);font-size:13px;font-family:'Bebas Neue';letter-spacing:2px;padding:14px;border-radius:10px;cursor:pointer">FACTORY RESET DATA</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bnav" id="mainNav">
+    <button class="nbtn on" id="nb-home" onclick="goScr('home')"><span class="ni">⊞</span><span>Habits</span></button>
+    <button class="nbtn" id="nb-prog" onclick="goScr('prog')"><span class="ni">📊</span><span>Progress</span></button>
+    <div class="center-nav"><button class="center-nav-btn" onclick="openStreakPopup()">🔥</button></div>
+    <button class="nbtn" id="nb-prof" onclick="goScr('prof')"><span class="ni">◉</span><span>Profile</span></button>
+    <div style="flex:1"></div>
+  </div>
+
+  <div class="overlay" id="streakOverlay" onclick="closeStreakPopup(event)">
+    <div class="ocard">
+      <div class="ocard-fire">🔥</div>
+      <div class="ocard-title">YOUR STREAK</div>
+      <div class="ocard-streak" id="popStreak">0</div>
+      <div class="ocard-unit">days in a row</div>
+      <div class="ocard-day" id="popDay">Day 1 of 21</div>
+      <div class="ocard-msg" id="popMsg">"Rise and conquer. Every day is a new battle."</div>
+      <button class="ocard-close" onclick="closeStreakPopup()">BACK TO BATTLE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── HELPERS ────────────────────────────────────────────────────────────────
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function fmtDate(str) {
+  const d = new Date(str + 'T00:00:00');
+  return d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+}
+const numberWords = ["One", "Two", "Three", "Four", "Five"];
+
+// ─── STORAGE ────────────────────────────────────────────────────────────────
+const KEY = '21days_v3_custom';
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; }
+}
+function saveState() {
+  localStorage.setItem(KEY, JSON.stringify(state));
+}
+
+// ─── DEFAULT STATE ───────────────────────────────────────────────────────────
+function freshState() {
+  return {
+    needsSetup: true,
+    tasks: [],           // Array of {name, sub, icon}
+    streak: 0,
+    bestStreak: 0,
+    currentDay: 1,       // 1-21 within current 21-day run
+    completedRuns: 0,
+    totalTasksDone: 0,
+    lastActiveDate: null, 
+    startDate: todayStr(),
+    todayDone: [],       // Dynamically sized based on tasks.length
+    todayDate: todayStr(),
+    history: [],         
+    habitTotals: []      // Dynamically sized
+  };
+}
+
+let state = loadState() || freshState();
+
+// ─── INIT / DATE LOGIC ───────────────────────────────────────────────────────
+function checkDateAndSync() {
+  const today = todayStr();
+
+  if (state.todayDate === today) return; 
+
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth()+1).padStart(2,'0')}-${String(yesterday.getDate()).padStart(2,'0')}`;
+
+  if (state.todayDate && !state.needsSetup) {
+    state.history.push({ date: state.todayDate, done: [...state.todayDone] });
+    if (state.history.length > 21) state.history = state.history.slice(-21);
+  }
+
+  const allDoneYesterday = state.tasks.length > 0 && state.todayDone.every(Boolean);
+  const missedYesterday = state.lastActiveDate !== yStr || !allDoneYesterday;
+
+  if (allDoneYesterday && !state.needsSetup) {
+    state.streak += 1;
+    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+    const tasksCount = state.todayDone.filter(Boolean).length;
+    state.totalTasksDone += tasksCount;
+    state.habitTotals = state.habitTotals.map((v,i) => v + (state.todayDone[i] ? 1 : 0));
+    
+    state.currentDay += 1;
+    if (state.currentDay > 21) {
+      // 21 DAYS COMPLETED - RESET CYCLE AND ASK FOR NEW TASKS
+      state.completedRuns += 1;
+      state.currentDay = 1;
+      state.startDate = today;
+      state.needsSetup = true; // Force them to set new goals!
+      state.history = []; // Clear visual history grid for the new run
+    }
+    state.wasReset = false;
+  } else if (!state.needsSetup) {
+    state.streak = 0;
+    state.currentDay = 1;
+    state.startDate = today;
+    state.wasReset = true;
+  }
+
+  // Reset today's logic
+  state.todayDone = new Array(state.tasks.length).fill(false);
+  state.todayDate = today;
+  state.lastActiveDate = today;
+  saveState();
+}
+
+// ─── SETUP LOGIC ─────────────────────────────────────────────────────────────
+function saveNewTasks() {
+  const newTasks = [];
+  for(let i=1; i<=5; i++) {
+    const nameVal = document.getElementById(`t${i}-name`).value.trim();
+    const subVal = document.getElementById(`t${i}-sub`).value.trim();
+    const iconVal = document.getElementById(`t${i}-icon`).value.trim();
+    
+    if(!nameVal) {
+      alert(`Please enter a name for Task ${i}`);
+      return;
+    }
+    newTasks.push({
+      name: nameVal,
+      sub: subVal || "Daily requirement",
+      icon: iconVal || "🔥"
+    });
+  }
+
+  state.tasks = newTasks;
+  state.todayDone = new Array(5).fill(false);
+  state.habitTotals = new Array(5).fill(0);
+  state.needsSetup = false;
+  state.startDate = todayStr(); // Reset calendar start
+  state.currentDay = 1;
+  saveState();
+  
+  bootApp();
+}
+
+// ─── COACH MESSAGES ──────────────────────────────────────────────────────────
+const coachMsgs = [
+  "Discipline is the foundation of every empire. Build yours today.",
+  "Rome wasn't built in a day, but they worked every single one.",
+  "Every habit you complete is a brick in your fortress.",
+  "You have survived every hard day so far. Today is no different.",
+  "21 days to forge a new version of yourself. Stay the course.",
+  "The crowd doubts you. Let your streak answer them.",
+  "Consistency is the weapon no enemy can defeat.",
+  "Your future self is watching. Do not disappoint them."
+];
+const caesarVerdicts = [
+  "Every great journey begins with a single step. Take yours today.",
+  "A soldier of considerable promise. Keep the streak alive.",
+  "You show the discipline of a Roman legionnaire. Impressive.",
+  "The senate speaks of your dedication. Do not let them down.",
+  "Your habits are becoming your destiny. Stay the course.",
+  "An unbroken streak is the sword of the disciplined. Keep it sharp."
+];
+const streakMsgs = [
+  "Every great journey begins with a single step.",
+  "The first days are the hardest. You're doing it.",
+  "A whole week conquered. Caesar approves.",
+  "Ten days in. Half an empire built.",
+  "Three weeks of iron discipline. You are the few.",
+  "You have crossed the Rubicon. There is no going back now."
+];
+
+let msgIdx = 0;
+function nextCoachMsg() {
+  msgIdx = (msgIdx + 1) % coachMsgs.length;
+  document.getElementById('coachMsg').textContent = coachMsgs[msgIdx];
+}
+function getStreakMsg() {
+  const s = state.streak;
+  if (s === 0) return streakMsgs[0];
+  if (s < 7) return streakMsgs[1];
+  if (s < 10) return streakMsgs[2];
+  if (s < 14) return streakMsgs[3];
+  if (s < 21) return streakMsgs[4];
+  return streakMsgs[5];
+}
+function getCaesarVerdict() {
+  const s = state.streak;
+  const idx = Math.min(caesarVerdicts.length - 1, Math.floor(s / 3));
+  return caesarVerdicts[idx];
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function renderTasksUI() {
+  const container = document.getElementById('dynamicTaskList');
+  let html = '';
+  
+  state.tasks.forEach((task, i) => {
+    const isDone = state.todayDone[i];
+    
+    // Build history dots for this specific task
+    const hist = state.history.slice(-7);
+    let dotsHtml = '';
+    for (let j = 0; j < 7; j++) {
+      const hd = hist[j];
+      dotsHtml += `<div class="tdot ${hd && hd.done[i] ? 'f' : ''}"></div>`;
+    }
+    dotsHtml += `<div class="tdot ${isDone ? 'cur' : ''}"></div>`;
+
+    html += `
+      <div class="task-row-label">
+        <div class="t-num-dot ${isDone ? 'done' : ''}" id="dot${i}"></div>
+        <div class="t-num-text">Task ${numberWords[i]}</div>
+      </div>
+      <div class="task-wrap">
+        <div class="task-card ${isDone ? 'cmp' : ''}" id="tc${i}" onclick="tap(${i})">
+          <div class="task-bg">${task.icon}</div><div class="task-overlay"></div>
+          <div class="task-inner">
+            <div class="task-icon-big">${task.icon}</div>
+            <div>
+              <div class="task-name">${task.name}</div>
+              <div class="task-sub">${task.sub}</div>
+            </div>
+            <div class="task-chk ${isDone ? 'done' : ''}" id="chk${i}">
+              ${isDone ? '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
+            </div>
+          </div>
+        </div>
+        <div class="task-dots" id="dp${i}">${dotsHtml}</div>
+      </div>
+    `;
+  });
+  
+  container.innerHTML = html;
+}
+
+function renderAll() {
+  if(state.needsSetup) return; // Handled by boot flow
+
+  const lv = Math.min(10, Math.floor(state.streak / 2) + 1);
+  const pct = ((state.streak % 2) / 2) * 100;
+  document.getElementById('sNum').textContent = state.streak;
+  document.getElementById('dNum').textContent = state.currentDay;
+  document.getElementById('lvLabel').textContent = 'LVL ' + lv;
+  document.getElementById('lvNext').textContent = '→ LVL ' + Math.min(10, lv + 1);
+  document.getElementById('lvFill').style.width = pct + '%';
+
+  document.getElementById('dateChip').textContent = fmtDate(state.todayDate);
+  document.getElementById('resetNotice').classList.toggle('show', !!state.wasReset);
+
+  renderTasksUI();
+
+  const allDone = state.todayDone.every(Boolean);
+  document.getElementById('congratsWrap').classList.toggle('show', allDone);
+  document.getElementById('congratsStreak').textContent = `🔥 Day ${state.currentDay} · Streak: ${state.streak}`;
+
+  renderGrid();
+
+  if (allDone) {
+    document.getElementById('coachMsg').textContent = 'All tasks conquered! The gods smile upon you today, soldier.';
+  } else {
+    document.getElementById('coachMsg').textContent = coachMsgs[msgIdx];
+  }
+
+  document.getElementById('prof-lv').textContent = 'LVL ' + lv;
+  document.getElementById('prof-streak').textContent = '🔥 ' + state.streak + ' STREAK';
+  document.getElementById('prof-best').textContent = state.bestStreak + ' days';
+  document.getElementById('prof-runs').textContent = state.completedRuns;
+  document.getElementById('prof-tasks').textContent = state.totalTasksDone;
+  document.getElementById('caesarVerdict').textContent = '"' + getCaesarVerdict() + '"';
+}
+
+function renderGrid() {
+  const g = document.getElementById('dayGrid');
+  const start = new Date(state.startDate + 'T00:00:00');
+  let h = '';
+  const totalTasks = state.tasks.length;
+  
+  for (let d = 1; d <= 21; d++) {
+    const cellDate = new Date(start);
+    cellDate.setDate(start.getDate() + d - 1);
+    const cellStr = `${cellDate.getFullYear()}-${String(cellDate.getMonth()+1).padStart(2,'0')}-${String(cellDate.getDate()).padStart(2,'0')}`;
+    const isToday = cellStr === state.todayDate;
+    const histEntry = state.history.find(h => h.date === cellStr);
+    
+    if (isToday) {
+      h += `<div class="dc today">${d}</div>`;
+    } else if (histEntry) {
+      const cnt = histEntry.done.filter(Boolean).length;
+      h += `<div class="dc ${cnt === totalTasks ? 'full' : cnt > 0 ? 'partial' : 'empty'}">${d}</div>`;
+    } else if (cellDate < new Date(state.todayDate + 'T00:00:00')) {
+      h += `<div class="dc empty">${d}</div>`;
+    } else {
+      h += `<div class="dc future">${d}</div>`;
+    }
+  }
+  g.innerHTML = h;
+}
+
+function renderProg() {
+  const lv = Math.min(10, Math.floor(state.streak / 2) + 1);
+  document.getElementById('pn').textContent = state.currentDay;
+  document.getElementById('pp-s').textContent = state.streak;
+  document.getElementById('pp-b').textContent = state.bestStreak;
+  document.getElementById('pp-t').textContent = state.totalTasksDone;
+  
+  const histLen = state.history.length;
+  const totalSlots = histLen * state.tasks.length;
+  const rate = totalSlots > 0
+    ? Math.round((state.history.reduce((a, d) => a + d.done.filter(Boolean).length, 0) / totalSlots) * 100)
+    : 0;
+  document.getElementById('pp-r').textContent = rate;
+
+  // Render Dynamic Habit Stats
+  const hGrid = document.getElementById('dynamicHabitGrid');
+  let hHtml = '';
+  state.tasks.forEach((task, i) => {
+    const cnt = state.habitTotals[i] || 0;
+    const total = histLen || 1;
+    const pct = Math.round((cnt/total)*100);
+    hHtml += `<div class="hbox"><div class="hbox-icon">${task.icon}</div><div class="hbox-name">${task.name}</div><div class="hbox-pct">${pct}%</div></div>`;
+  });
+  hGrid.innerHTML = hHtml;
+
+  const heights = [8,12,16,20,24,28,30,32,34,40];
+  document.getElementById('lvBars').innerHTML = [...Array(10)].map((_,l) =>
+    `<div class="lbar ${l+1 < lv ? 'done' : l+1 === lv ? 'cur' : ''}" style="height:${heights[l]}px"></div>`
+  ).join('');
+}
+
+// ─── INTERACTIONS ─────────────────────────────────────────────────────────────
+function tap(i) {
+  state.todayDone[i] = !state.todayDone[i];
+  state.lastActiveDate = state.todayDate;
+  saveState();
+  renderAll();
+}
+
+function openStreakPopup() {
+  if(state.needsSetup) return;
+  document.getElementById('popStreak').textContent = state.streak;
+  document.getElementById('popDay').textContent = `Day ${state.currentDay} of 21`;
+  document.getElementById('popMsg').textContent = '"' + getStreakMsg() + '"';
+  document.getElementById('streakOverlay').classList.add('show');
+}
+function closeStreakPopup(e) {
+  if (!e || e.target === document.getElementById('streakOverlay') || e.target.classList.contains('ocard-close')) {
+    document.getElementById('streakOverlay').classList.remove('show');
+  }
+}
+
+function goScr(name) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.nbtn').forEach(b => b.classList.remove('on'));
+  document.getElementById('scr-' + name).classList.add('on');
+  
+  const nb = document.getElementById('nb-' + name);
+  if (nb) nb.classList.add('on');
+  
+  if (name === 'prog') renderProg();
+  if (name === 'prof') renderAll();
+}
+
+function confirmReset() {
+  if (confirm('This will wipe all your custom tasks and progress. Are you sure?')) {
+    localStorage.removeItem(KEY);
+    state = freshState();
+    saveState();
+    bootApp();
+  }
+}
+
+document.getElementById('avaBtn').onclick = () => { if(!state.needsSetup) goScr('prof'); };
+
+// ─── MIDNIGHT AUTO-REFRESH ────────────────────────────────────────────────────
+function scheduleNextMidnight() {
+  const now = new Date();
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 5, 0); 
+  const ms = midnight - now;
+  setTimeout(() => {
+    checkDateAndSync();
+    bootApp();
+    scheduleNextMidnight();
+  }, ms);
+}
+
+// ─── BOOT ────────────────────────────────────────────────────────────────────
+function bootApp() {
+  if(state.needsSetup) {
+    // Hide nav and header during setup
+    document.getElementById('mainHeader').style.display = 'none';
+    document.getElementById('mainStreakRow').style.display = 'none';
+    document.getElementById('mainNav').style.display = 'none';
+    goScr('setup');
+  } else {
+    // Show nav and header
+    document.getElementById('mainHeader').style.display = 'flex';
+    document.getElementById('mainStreakRow').style.display = 'flex';
+    document.getElementById('mainNav').style.display = 'flex';
+    checkDateAndSync();
+    renderAll();
+    goScr('home');
+  }
+}
+
+bootApp();
+scheduleNextMidnight();
+</script>
+</body>
+</html>
